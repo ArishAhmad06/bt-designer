@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MessageCircle, Send, User, Phone, MapPin, Scissors } from 'lucide-react';
-import { SITE, WHATSAPP_URL } from '@/lib/constants';
+import { MessageCircle, User, Phone, MapPin, Scissors } from 'lucide-react';
+import { WHATSAPP_URL } from '@/lib/constants';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
