@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "concurrently \"vite\" \"tsx server/index.ts\"",
-    "build": "tsc && vite build && tsc -p server/tsconfig.json",
+    "dev": "vite",
+    "build": "vite build && tsc -p server/tsconfig.json",
     "start": "tsx server/index.ts",
     "lint": "eslint src"
   },
