@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect, useLocation } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Phone } from 'lucide-react';
 import { NAV_LINKS, CALL_URL, WHATSAPP_URL } from '../lib/constants';
