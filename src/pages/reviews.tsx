@@ -1,13 +1,5 @@
-import Hero from '@/components/Hero';
+import ReviewsSection from '@/components/ReviewsSection';
 
 export default function ReviewsPage() {
-  return (
-    <Hero
-      showWhatsApp={true}
-      showCall={true}
-      showCollectionsLink={false}
-      showLegacyBanner={true}
-      isCollectionsPage={false}
-    />
-  );
+  return <ReviewsSection />;
 }
