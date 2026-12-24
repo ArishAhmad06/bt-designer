@@ -37,7 +37,6 @@ export default function Hero({
   showLegacyBanner = true,
   isCollectionsPage = false,
 }: HeroProps) {
-  const isOrderPage = !isCollectionsPage;
 
   return (
     <main className="bg-black text-white overflow-hidden">
