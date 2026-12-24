@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Phone, MessageCircle, Star, Award, Scissors, ChevronRight } from 'lucide-react';
 import { CALL_URL, WHATSAPP_URL } from '@/lib/constants';
-import { products } from '@/lib/products';
+import ProductsGrid from '@/components/ProductsGrid';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -161,35 +161,7 @@ export default function Hero({
 
       {/* Featured Products or Legacy Banner - page-specific */}
       {isCollectionsPage ? (
-        <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="text-center mb-14"
-          >
-            <p className="text-gold text-xs font-semibold tracking-widest uppercase mb-3">Our Collections</p>
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white mb-4">Signature Garments</h2>
-            <p className="text-white/55 text-base max-w-xl mx-auto">
-              Each piece is hand-tailored with decades of expertise — from embroidered blazers to royal wedding sherwanis.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Products would be passed in or fetched here */}
-            {products.map((product) => (
-              <div
-                key={product.id}
-                className="group bg-zinc-900 rounded-xl p-4 hover:border-gold/30 transition-colors"
-              >
-                <h3 className="text-gold text-lg font-medium mb-2">{product.name}</h3>
-                <p className="text-white/60 text-sm">{product.description}</p>
-                <span className="text-gold font-semibold badge">{product.badge || 'Price on request'}</span>
-              </div>
-            ))}
-          </div>
-        </section>
+        <ProductsGrid />
       ) : showLegacyBanner && (
         <section className="relative py-24 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-amber-950/40 via-black to-black" />
