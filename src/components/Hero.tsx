@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import { Phone, MessageCircle, Star, Award, Scissors, ChevronRight } from 'lucide-react';
 import { CALL_URL, WHATSAPP_URL } from '@/lib/constants';
 
@@ -28,14 +28,6 @@ export interface HeroProps {
   showLegacyBanner?: boolean;
   isCollectionsPage?: boolean;
 }
-
-/*
-  Production Hero Component for BT Designer
-  - Consistent across all pages
-  - Fully responsive
-  - Accessible CTA links
-  - Optimized images with Next.js Image component
-*/
 
 export default function Hero({
   showWhatsApp = true,
@@ -132,7 +124,7 @@ export default function Hero({
             )}
             {showCollectionsLink && (
               <Link
-                href="/collections"
+                to="/collections"
                 className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/25 hover:border-gold/60 text-white/80 hover:text-gold font-semibold text-base transition-all duration-300"
               >
                 View Collections <ChevronRight className="w-4 h-4" />
@@ -186,17 +178,27 @@ export default function Hero({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Products would be passed in or fetched here */}
+            {products.map((product) => (
+              <div
+                key={product.id}
+                className="group bg-zinc-900 rounded-xl p-4 hover:border-gold/30 transition-colors"
+              >
+                <h3 className="text-gold text-lg font-medium mb-2">{product.name}</h3>
+                <p className="text-white/60 text-sm">{product.description}</p>
+                <span className="text-gold font-semibold badge">{product.badge || 'Price on request'}</span>
+              </div>
+            ))}
           </div>
         </section>
       ) : showLegacyBanner && (
         <section className="relative py-24 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-amber-950/40 via-black to-black" />
-          <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "url('/images/logo.jpg')", backgroundSize: '300px', backgroundRepeat: 'repeat' }} />
+          <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "url('/images/logo.jpg)', backgroundSize: '300px', backgroundRepeat: 'repeat' }}" />
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <Scissors className="w-12 h-12 text-gold mx-auto mb-6 opacity-80" />
               <h2 className="text-3xl sm:text-5xl font-extrabold text-white mb-6">
-                The Best Tailor in Maihar —<br />
+                The Best Tailor in Maihar —
                 <span className="text-gold">Since 1983</span>
               </h2>
               <p className="text-white/60 text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
@@ -206,13 +208,13 @@ export default function Hero({
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
-                  href="/order"
+                  to="/order"
                   className="px-8 py-4 rounded-full bg-gold hover:bg-amber-400 text-black font-bold text-base shadow-xl shadow-gold/30 transition-all duration-300 hover:scale-105"
                 >
                   Place Custom Order
                 </Link>
                 <Link
-                  href="/collections"
+                  to="/collections"
                   className="px-8 py-4 rounded-full border border-white/25 hover:border-gold/60 text-white hover:text-gold font-semibold text-base transition-all duration-300"
                 >
                   Visit Our Shop

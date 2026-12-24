@@ -1,8 +1,7 @@
 'use client';
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { usePathname } from 'next/navigation';
+
+import { useState, useEffect, useLocation } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Phone } from 'lucide-react';
 import { NAV_LINKS, CALL_URL, WHATSAPP_URL } from '../lib/constants';
@@ -10,13 +9,15 @@ import { NAV_LINKS, CALL_URL, WHATSAPP_URL } from '../lib/constants';
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const pathname = usePathname();
+  const location = useLocation();
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handler, { passive: true });
     return () => window.removeEventListener('scroll', handler);
   }, []);
+
+  const pathname = location.pathname;
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -30,9 +31,15 @@ export default function Navbar() {
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 md:h-20">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
+        <Link to="/" className="flex items-center gap-3 group flex-shrink-0">
           <div className="relative w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden ring-2 ring-gold/60 group-hover:ring-gold transition-all duration-300">
-            <Image src="/images/logo.jpg" alt="BT Designer Logo" fill className="object-cover" sizes="48px" />
+            <img
+              src="/images/logo.jpg"
+              alt="BT Designer Logo"
+              className="w-full h-full object-cover"
+              width={48}
+              height={48}
+            />
           </div>
           <div className="hidden sm:block">
             <p className="text-gold font-bold text-sm md:text-base leading-tight tracking-wide">BT Designer</p>
@@ -47,7 +54,7 @@ export default function Navbar() {
             return (
               <li key={href}>
                 <Link
-                  href={href}
+                  to={href}
                   className={`relative px-4 py-2 text-sm font-medium transition-colors duration-200 rounded-full ${
                     active ? 'text-gold' : 'text-white/80 hover:text-gold'
                   }`}
@@ -111,7 +118,7 @@ export default function Navbar() {
               {NAV_LINKS.map(({ href, label }) => (
                 <li key={href}>
                   <Link
-                    href={href}
+                    to={href}
                     className={`block px-4 py-3 rounded-xl text-base font-medium transition-colors ${
                       pathname === href
                         ? 'bg-gold/15 text-gold border border-gold/30'

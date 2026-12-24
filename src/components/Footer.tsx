@@ -1,6 +1,6 @@
 'use client';
-import Link from 'next/link';
-import Image from 'next/image';
+
+import Link from 'react-router-dom';
 import { Phone, MapPin, MessageCircle, Scissors } from 'lucide-react';
 import { SITE, NAV_LINKS, CALL_URL, WHATSAPP_URL } from '@/lib/constants';
 
@@ -13,7 +13,13 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <div className="relative w-14 h-14 rounded-full overflow-hidden ring-2 ring-gold/60 flex-shrink-0">
-                <Image src="/images/logo.jpg" alt="BT Designer Logo" fill className="object-cover" sizes="56px" />
+                <img
+                  src="/images/logo.jpg"
+                  alt="BT Designer Logo"
+                  className="w-full h-full object-cover"
+                  width={56}
+                  height={56}
+                />
               </div>
               <div>
                 <p className="text-gold font-bold text-lg leading-tight">BT Designer</p>
@@ -33,10 +39,7 @@ export default function Footer() {
             <ul className="space-y-3">
               {NAV_LINKS.map(({ href, label }) => (
                 <li key={href}>
-                  <Link
-                    href={href}
-                    className="text-white/60 hover:text-gold text-sm transition-colors duration-200"
-                  >
+                  <Link to={href} className="text-white/60 hover:text-gold text-sm transition-colors duration-200">
                     {label}
                   </Link>
                 </li>
