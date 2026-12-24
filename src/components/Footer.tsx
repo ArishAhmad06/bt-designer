@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Phone, MapPin, MessageCircle, Scissors } from 'lucide-react';
 import { SITE, NAV_LINKS, CALL_URL, WHATSAPP_URL } from '@/lib/constants';
 

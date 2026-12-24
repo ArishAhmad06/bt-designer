@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Phone, MessageCircle, Star, Award, Scissors, ChevronRight } from 'lucide-react';
 import { CALL_URL, WHATSAPP_URL } from '@/lib/constants';
+import { products } from '@/lib/products';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -193,7 +194,7 @@ export default function Hero({
       ) : showLegacyBanner && (
         <section className="relative py-24 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-amber-950/40 via-black to-black" />
-          <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "url('/images/logo.jpg)', backgroundSize: '300px', backgroundRepeat: 'repeat' }}" />
+          <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "url('/images/logo.jpg')", backgroundSize: '300px', backgroundRepeat: 'repeat' }} />
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <Scissors className="w-12 h-12 text-gold mx-auto mb-6 opacity-80" />
