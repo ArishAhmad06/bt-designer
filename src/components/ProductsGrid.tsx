@@ -6,8 +6,17 @@ import { getProducts, Product } from '@/services/dataService';
 import { WHATSAPP_URL } from '@/lib/constants';
 import { useSpotlight } from './useSpotlight';
 
-export function ProductCard({ product, onSelect }: { product: Product; onSelect: (p: Product) => void }) {
+export function ProductCard({
+  product,
+  onSelect,
+  view = 'grid'
+}: {
+  product: Product;
+  onSelect: (p: Product) => void;
+  view?: 'grid' | 'category';
+}) {
   const { handleSpotlight } = useSpotlight();
+  const isCategoryView = view === 'category';
 
   return (
     <motion.div
@@ -22,7 +31,7 @@ export function ProductCard({ product, onSelect }: { product: Product; onSelect:
       role="button"
       aria-label={`View details for ${product.name}`}
       onMouseMove={handleSpotlight}
-      className="group relative bg-surface rounded-2xl overflow-hidden border border-accent/20 hover:border-accent transition-all duration-300 cursor-pointer flex flex-col text-left focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+      className="group relative bg-surface rounded-2xl overflow-hidden border border-accent/10 hover:border-accent transition-all duration-300 cursor-pointer flex flex-col text-left h-full focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
     >
       {/* Spotlight overlay */}
       <div
@@ -31,30 +40,49 @@ export function ProductCard({ product, onSelect }: { product: Product; onSelect:
         style={{ background: 'radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(201,162,39,0.18), transparent 60%)' }}
       />
 
-      <div className="relative aspect-[4/5] overflow-hidden bg-raised">
+      <div className="relative aspect-[3/4] overflow-hidden bg-raised">
         <img
-          src={product.image}
+          src={product.image || '/images/placeholder.jpg'}
           alt={product.name}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
+          onError={(e) => {
+            const target = e.target as HTMLImageElement;
+            target.src = '/images/placeholder.jpg';
+            target.className = 'w-full h-full object-cover opacity-50 grayscale';
+          }}
         />
+
+        {/* Placeholder text if image fails */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none p-4 text-center">
+           <span className="text-muted/40 font-display text-sm italic group-hover:text-accent/40 transition-colors">
+             {product.name}
+           </span>
+        </div>
+
         {product.badge && (
-          <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-accent text-background text-xs font-bold tracking-wide uppercase shadow-lg">
+          <span className={`absolute top-2 left-2 rounded-full bg-accent/90 backdrop-blur-sm text-white font-bold tracking-wide uppercase shadow-md ${isCategoryView ? 'text-[9px] px-2 py-0.5 border border-white/20 bg-transparent text-accent' : 'text-xs px-3 py-1 bg-accent text-background'}`}>
             {product.badge}
           </span>
         )}
       </div>
-      <div className="p-8 flex flex-col flex-grow justify-between">
-        <div>
-          <h3 className="text-accent text-base sm:text-lg font-display font-bold mb-2 group-hover:text-accent transition-colors">
+
+      <div className="p-4 sm:p-6 lg:p-8 flex flex-col flex-1">
+        <div className="flex-1">
+          <h3 className={`text-accent font-display font-bold mb-2 group-hover:text-accent-text transition-colors line-clamp-2 ${isCategoryView ? 'text-sm min-h-[2.5rem]' : 'text-base sm:text-lg'}`}>
             {product.name}
           </h3>
-          <p className="text-muted text-sm line-clamp-2 leading-relaxed mb-4">
-            {product.description}
-          </p>
+
+          {/* Hide description and price/meta in category view on mobile */}
+          <div className={isCategoryView ? 'hidden sm:block' : 'block'}>
+            <p className="text-muted text-sm line-clamp-2 leading-relaxed mb-4">
+              {product.description}
+            </p>
+          </div>
         </div>
-        <div className="flex items-center text-accent text-sm font-semibold gap-1 pt-2 border-t border-color">
-          <span>View Details & Enquire</span>
+
+        <div className="flex items-center justify-between text-accent text-sm font-bold pt-3 border-t border-border mt-auto">
+          <span className={isCategoryView ? 'hidden sm:inline' : 'inline'}>View Details</span>
           <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </div>
       </div>
@@ -110,7 +138,7 @@ export function ProductModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-background/80 backdrop-blur-md overflow-y-auto"
       onClick={onClose}
     >
       <div
@@ -203,12 +231,15 @@ export default function ProductsGrid({ showHeader = true }: { showHeader?: boole
   const invalidId = selectedProductId && !selectedProduct && !loading;
 
   const handleSelect = (p: Product) => {
-    setSearchParams({ product: p.id });
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('product', p.id);
+    setSearchParams(nextParams);
   };
 
   const handleClose = () => {
-    searchParams.delete('product');
-    setSearchParams(searchParams);
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('product');
+    setSearchParams(nextParams);
   };
 
   if (loading) {
