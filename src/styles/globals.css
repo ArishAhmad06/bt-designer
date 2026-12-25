@@ -12,6 +12,13 @@
   --color-muted: #5C5447;
   --color-border: rgba(26, 22, 16, 0.12);
   --color-accent: #8A6A12;
+  --color-accent-text: #6A500E;
+
+  /* Nav specific tokens */
+  --nav-active-bg: rgba(138, 106, 18, 0.12);
+  --nav-active-text: #6A500E;
+  --nav-hover-bg: rgba(26, 22, 16, 0.06);
+  --nav-hover-text: #1A1610;
 
   /* Legacy gold aliases for compatibility */
   --gold-primary: #8A6A12;
@@ -28,6 +35,13 @@
   --color-muted: rgba(245, 240, 230, 0.65);
   --color-border: rgba(245, 240, 230, 0.10);
   --color-accent: #C9A227;
+  --color-accent-text: #C9A227;
+
+  /* Nav specific tokens */
+  --nav-active-bg: rgba(201, 162, 39, 0.14);
+  --nav-active-text: #C9A227;
+  --nav-hover-bg: rgba(245, 240, 230, 0.08);
+  --nav-hover-text: #F5F0E6;
 
   /* Legacy gold aliases */
   --gold-primary: #C9A227;
@@ -43,33 +57,9 @@
 .text-color { color: var(--color-text); }
 .text-muted { color: var(--color-muted); }
 .text-accent { color: var(--color-accent); }
+.text-accent-text { color: var(--color-accent-text); }
 
 .border-color { border-color: var(--color-border); }
-
-/* Gold color utilities (accent in light mode) */
-.text-gold { color: var(--gold-primary); }
-.bg-gold { background-color: var(--gold-primary); }
-.border-gold { border-color: var(--gold-primary); }
-
-.text-gold-hover { color: var(--gold-hover); }
-.bg-gold-hover { background-color: var(--gold-hover); }
-.border-gold-hover { border-color: var(--gold-hover); }
-
-.text-gold-muted { color: var(--gold-muted); }
-.bg-gold-muted { background-color: var(--gold-muted); }
-
-/* Gold border opacity utilities */
-.border-gold-10 { border-color: rgba(201, 162, 39, 0.10); }
-.border-gold-20 { border-color: rgba(201, 162, 39, 0.20); }
-.border-gold-30 { border-color: rgba(201, 162, 39, 0.30); }
-.border-gold-50 { border-color: rgba(201, 162, 39, 0.50); }
-
-.bg-gold-10 { background-color: rgba(201, 162, 39, 0.10); }
-.bg-gold-20 { background-color: rgba(201, 162, 39, 0.20); }
-.bg-gold-30 { background-color: rgba(201, 162, 39, 0.30); }
-
-/* Text opacity utilities */
-.text-gold-50 { color: rgba(201, 162, 39, 0.50); }
 
 /* Focus visible styles for accessibility */
 *:focus-visible {
@@ -114,7 +104,6 @@ html {
   animation-play-state: paused;
 }
 
-/* Reduced motion: disable marquee animation */
 @media (prefers-reduced-motion: reduce) {
   .marquee-row-left,
   .marquee-row-right {
