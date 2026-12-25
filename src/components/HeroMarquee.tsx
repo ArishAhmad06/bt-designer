@@ -8,10 +8,12 @@ interface HeroMarqueeProps {
 
 // Fallback images from product list when images are empty
 const FALLBACK_IMAGES = [
-  '/images/placeholder-1.jpg',
-  '/images/placeholder-2.jpg',
-  '/images/placeholder-3.jpg',
-  '/images/placeholder-4.jpg',
+  '/images/blazer-black.jpg',
+  '/images/blazer-maroon.jpg',
+  '/images/blazer-navy.jpg',
+  '/images/blazer-purple.jpg',
+  '/images/sherwani-cream.jpg',
+  '/images/logo.jpg',
 ];
 
 export default function HeroMarquee({ images }: HeroMarqueeProps) {
