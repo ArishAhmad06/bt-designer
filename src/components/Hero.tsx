@@ -5,6 +5,9 @@ import { Link } from 'react-router-dom';
 import { Phone, MessageCircle, Star, Award, Scissors, ChevronRight } from 'lucide-react';
 import { CALL_URL, WHATSAPP_URL } from '@/lib/constants';
 import ProductsGrid from '@/components/ProductsGrid';
+import HeroMarquee from '@/components/HeroMarquee';
+import { useEffect, useState } from 'react';
+import { getProducts } from '@/services/dataService';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -37,30 +40,39 @@ export default function Hero({
   showLegacyBanner = true,
   isCollectionsPage = false,
 }: HeroProps) {
+  const [marqueeImages, setMarqueeImages] = useState<string[]>([]);
+
+  useEffect(() => {
+    getProducts().then((products) => {
+      const images = products.map((p) => p.image).slice(0, 8);
+      setMarqueeImages(images);
+    });
+  }, []);
 
   return (
-    <main className="bg-black text-white overflow-hidden">
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center">
-        {/* Background pattern */}
-        <div className="absolute inset-0 bg-gradient-to-br from-black via-zinc-950 to-black" />
-        <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4A017' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2V6h4V4H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
-          }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/60" />
+    <main className="overflow-hidden">
+      {/* Hero Marquee - absolute background layer */}
+      <HeroMarquee images={marqueeImages} />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 text-center">
+      {/* Hero background pattern overlay */}
+      <div className="absolute inset-0 z-0 pointer-events-none opacity-5"
+           style={{ backgroundImage: "url('/images/logo.jpg')", backgroundSize: '400px', backgroundRepeat: 'repeat' }} />
+
+      {/* Gradient overlay behind hero content */}
+      <div className="absolute inset-0 z-1 pointer-events-none bg-gradient-to-b from-background via-raised to-background" />
+
+      {/* Hero Section */}
+      <section className="relative min-h-[85vh] flex items-center justify-center z-10">
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-raised/60 pointer-events-none" />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 text-center leading-tight">
           {/* Badge */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
             animate="visible"
             custom={0}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 text-gold text-xs font-semibold tracking-widest uppercase mb-6"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-accent/40 bg-accent/10 text-accent text-xs font-semibold tracking-widest uppercase mb-6"
           >
             <Scissors className="w-3 h-3" />
             Established 1983 · Maihar, MP
@@ -71,15 +83,15 @@ export default function Hero({
             initial="hidden"
             animate="visible"
             custom={1}
-            className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold leading-[1.05] tracking-tight mb-6"
+            className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight tracking-tight mb-6 text-color"
           >
-            <span className="text-white">40+ Years of</span>
+            <span className="text-color">40+ Years of</span>
             <br />
-            <span className="bg-gradient-to-r from-gold via-amber-400 to-gold bg-clip-text text-transparent">
+            <span className="text-accent font-bold">
               Bespoke Craftsmanship
             </span>
             <br />
-            <span className="text-white">in Maihar</span>
+            <span className="text-color">in Maihar</span>
           </motion.h1>
 
           <motion.p
@@ -87,7 +99,7 @@ export default function Hero({
             initial="hidden"
             animate="visible"
             custom={2}
-            className="text-white/65 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed mb-10"
+            className="text-muted text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed mb-10"
           >
             Premium tailoring, embroidered blazers, wedding sherwanis & custom designer suits.
             Trusted by thousands of families across Madhya Pradesh since 1983.
@@ -116,7 +128,7 @@ export default function Hero({
               <a
                 id="hero-call-cta"
                 href={CALL_URL}
-                className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-gold hover:bg-amber-400 text-black font-bold text-base shadow-xl shadow-gold/30 hover:shadow-gold/50 transition-all duration-300 hover:scale-105"
+                className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-accent hover:bg-accent/80 text-color font-bold text-base shadow-xl shadow-accent/30 hover:shadow-accent/50 transition-all duration-300 hover:scale-105"
               >
                 <Phone className="w-5 h-5" />
                 Call Now: 9009771466
@@ -125,7 +137,7 @@ export default function Hero({
             {showCollectionsLink && (
               <Link
                 to="/collections"
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/25 hover:border-gold/60 text-white/80 hover:text-gold font-semibold text-base transition-all duration-300"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-color/25 hover:border-accent/60 text-muted hover:text-accent font-semibold text-base transition-all duration-300"
               >
                 View Collections <ChevronRight className="w-4 h-4" />
               </Link>
@@ -135,7 +147,7 @@ export default function Hero({
       </section>
 
       {/* Stats Section - consistent across all pages */}
-      <section className="relative py-16 border-y border-gold/15 bg-gradient-to-r from-zinc-950 via-black to-zinc-950">
+      <section className="relative py-16 border-y border-accent/15 bg-gradient-to-r from-surface via-background to-surface">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {STATS.map(({ icon: Icon, label, sub }, i) => (
@@ -148,11 +160,11 @@ export default function Hero({
                 custom={i}
                 className="text-center"
               >
-                <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center">
-                  <Icon className="w-5 h-5 text-gold" />
+                <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center">
+                  <Icon className="w-5 h-5 text-accent" />
                 </div>
-                <p className="text-gold font-extrabold text-2xl leading-tight">{label}</p>
-                <p className="text-white/50 text-sm">{sub}</p>
+                <p className="text-accent font-bold text-2xl leading-tight">{label}</p>
+                <p className="text-muted text-sm">{sub}</p>
               </motion.div>
             ))}
           </div>
@@ -164,16 +176,16 @@ export default function Hero({
         <ProductsGrid />
       ) : showLegacyBanner && (
         <section className="relative py-24 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-amber-950/40 via-black to-black" />
+          <div className="absolute inset-0 bg-gradient-to-br from-accent/10 via-background to-background" />
           <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "url('/images/logo.jpg')", backgroundSize: '300px', backgroundRepeat: 'repeat' }} />
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-              <Scissors className="w-12 h-12 text-gold mx-auto mb-6 opacity-80" />
-              <h2 className="text-3xl sm:text-5xl font-extrabold text-white mb-6">
+              <Scissors className="w-12 h-12 text-accent mx-auto mb-6 opacity-80" />
+              <h2 className="text-3xl sm:text-5xl font-bold text-color mb-6">
                 The Best Tailor in Maihar —
-                <span className="text-gold">Since 1983</span>
+                <span className="text-accent">Since 1983</span>
               </h2>
-              <p className="text-white/60 text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
+              <p className="text-muted text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
                 Located on Devi Ji Road, Maihar, our atelier has dressed grooms, professionals and
                 dignitaries for over four decades. We combine traditional Indian craftsmanship with
                 modern precision to deliver garments that fit perfectly and last a lifetime.
@@ -181,13 +193,13 @@ export default function Hero({
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
                   to="/order"
-                  className="px-8 py-4 rounded-full bg-gold hover:bg-amber-400 text-black font-bold text-base shadow-xl shadow-gold/30 transition-all duration-300 hover:scale-105"
+                  className="px-8 py-4 rounded-full bg-accent hover:bg-accent/80 text-color font-bold text-base shadow-xl shadow-accent/30 transition-all duration-300 hover:scale-105"
                 >
                   Place Custom Order
                 </Link>
                 <Link
                   to="/collections"
-                  className="px-8 py-4 rounded-full border border-white/25 hover:border-gold/60 text-white hover:text-gold font-semibold text-base transition-all duration-300"
+                  className="px-8 py-4 rounded-full border border-color/25 hover:border-accent/60 text-muted hover:text-accent font-semibold text-base transition-all duration-300"
                 >
                   Visit Our Shop
                 </Link>
@@ -198,10 +210,10 @@ export default function Hero({
       )}
 
       {/* Floating CTA bar (mobile) - consistent across all pages */}
-      <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-black/90 backdrop-blur-md border-t border-gold/20 flex">
+      <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-background/90 backdrop-blur-md border-t border-accent/20 flex">
         <a
           href={CALL_URL}
-          className="flex-1 flex items-center justify-center gap-2 py-4 text-black bg-gold font-bold text-sm"
+          className="flex-1 flex items-center justify-center gap-2 py-4 text-color bg-accent font-bold text-sm"
         >
           <Phone className="w-4 h-4" /> Call Now
         </a>
