@@ -6,25 +6,45 @@ module.exports = {
     './src/components/**/*.{js,jsx,ts,tsx}',
     './src/pages/**/*.{js,jsx,ts,tsx}',
   ],
-  darkMode: 'class', // Support dark mode via class
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
+        background: 'var(--color-background)',
+        surface: 'var(--color-surface)',
+        raised: 'var(--color-raised)',
+        text: 'var(--color-text)',
+        muted: 'var(--color-muted)',
+        border: 'var(--color-border)',
+        accent: 'var(--color-accent)',
+
         gold: {
-          DEFAULT: 'hsl(210, 85%, 60%)',
-          light: 'hsl(210, 85%, 80%)',
-          dark: 'hsl(210, 85%, 40%)',
-          veryLight: 'hsl(210, 85%, 95%)',
+          DEFAULT: '#C9A227',
+          hover: '#E3C566',
+          muted: '#8A6D16',
+          10: 'rgba(201, 162, 39, 0.10)',
+          20: 'rgba(201, 162, 39, 0.20)',
+          30: 'rgba(201, 162, 39, 0.30)',
+          50: 'rgba(201, 162, 39, 0.50)',
         },
         zinc: {
-          950: 'hsl(0, 0%, 10%)',
-          900: 'hsl(0, 0%, 8%)',
-          800: 'hsl(0, 0%, 12%)',
+          950: '#0A0A0A',
+          900: '#111111',
+          800: '#1A1A1A',
+          700: '#242424',
+          600: '#343434',
         },
       },
       fontFamily: {
-        display: ['-serif', 'Georgia', 'Cambria', 'serif'],
-        body: ['sans-serif'],
+        display: ['"Playfair Display"', 'Georgia', 'Cambria', 'serif'],
+        body: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      spacing: {
+        14: '3.5rem',
+        18: '4.5rem',
+        20: '5rem',
+        24: '6rem',
+        28: '7rem',
       },
     },
   },
@@ -34,12 +54,13 @@ module.exports = {
     function ({ addUtilities }) {
       addUtilities({
         '.bg-gold-gradient': {
-          'background': 'linear-gradient(135deg, #d4a017 0%, #f5e067 100%)',
+          'background': 'linear-gradient(135deg, #C9A227 0%, #E3C566 100%)',
         },
         '.text-gold-gradient': {
-          'background': 'linear-gradient(135deg, #d4a017 0%, #f5e067 100%)',
+          'background': 'linear-gradient(135deg, #C9A227 0%, #E3C566 100%)',
           '-webkit-background-clip': 'text',
           '-webkit-text-fill-color': 'transparent',
+          'background-clip': 'text',
         },
       }, ['gold-gradient']);
     },
