@@ -40,9 +40,9 @@ export default function OrderForm() {
         viewport={{ once: true }}
         className="text-center mb-12"
       >
-        <p className="text-gold text-xs font-semibold tracking-widest uppercase mb-3">Custom Tailoring</p>
-        <h2 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">Place Your Order</h2>
-        <p className="text-white/55 text-base max-w-xl mx-auto">
+        <p className="text-accent text-xs font-semibold tracking-widest uppercase mb-3">Custom Tailoring</p>
+        <h2 className="text-4xl sm:text-5xl font-display font-bold text-color mb-4">Place Your Order</h2>
+        <p className="text-muted text-base max-w-xl mx-auto">
           Fill in your details below. We'll contact you on WhatsApp to discuss measurements and design.
         </p>
       </motion.div>
@@ -54,31 +54,31 @@ export default function OrderForm() {
         viewport={{ once: true }}
         custom={1}
         onSubmit={handleSubmit}
-        className="bg-zinc-950 border border-gold/15 rounded-3xl p-8 shadow-2xl"
+        className="bg-surface border border-accent/15 rounded-3xl p-8 shadow-2xl"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
           <div>
-            <label className="block text-white/70 text-sm font-medium mb-2 flex items-center gap-2">
-              <User className="w-4 h-4 text-gold" /> Full Name
+            <label className="block text-muted text-sm font-medium mb-2 flex items-center gap-2">
+              <User className="w-4 h-4 text-accent" /> Full Name
             </label>
             <input
               required
               type="text"
               placeholder="Your Name"
-              className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-white focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all"
+              className="w-full bg-raised border border-color rounded-xl px-4 py-3 text-color focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             />
           </div>
           <div>
-            <label className="block text-white/70 text-sm font-medium mb-2 flex items-center gap-2">
-              <Phone className="w-4 h-4 text-gold" /> Phone Number
+            <label className="block text-muted text-sm font-medium mb-2 flex items-center gap-2">
+              <Phone className="w-4 h-4 text-accent" /> Phone Number
             </label>
             <input
               required
               type="tel"
               placeholder="+91"
-              className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-white focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all"
+              className="w-full bg-raised border border-color rounded-xl px-4 py-3 text-color focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
             />
@@ -86,28 +86,28 @@ export default function OrderForm() {
         </div>
 
         <div className="mb-6">
-          <label className="block text-white/70 text-sm font-medium mb-2 flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-gold" /> Delivery Address
+          <label className="block text-muted text-sm font-medium mb-2 flex items-center gap-2">
+            <MapPin className="w-4 h-4 text-accent" /> Delivery Address
           </label>
           <input
             required
             type="text"
             placeholder="Complete Address"
-            className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-white focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all"
+            className="w-full bg-raised border border-color rounded-xl px-4 py-3 text-color focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all"
             value={formData.address}
             onChange={(e) => setFormData({ ...formData, address: e.target.value })}
           />
         </div>
 
         <div className="mb-8">
-          <label className="block text-white/70 text-sm font-medium mb-2 flex items-center gap-2">
-            <Scissors className="w-4 h-4 text-gold" /> Order Details
+          <label className="block text-muted text-sm font-medium mb-2 flex items-center gap-2">
+            <Scissors className="w-4 h-4 text-accent" /> Order Details
           </label>
           <textarea
             required
             rows={4}
             placeholder="Specify what you want to get tailored (e.g., Embroidered Blazer, Wedding Sherwani, etc.)"
-            className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-white focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all"
+            className="w-full bg-raised border border-color rounded-xl px-4 py-3 text-color focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all"
             value={formData.details}
             onChange={(e) => setFormData({ ...formData, details: e.target.value })}
           />
@@ -115,7 +115,7 @@ export default function OrderForm() {
 
         <button
           type="submit"
-          className="w-full flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gold hover:bg-amber-400 text-black font-bold text-lg shadow-xl shadow-gold/20 transition-all duration-300 hover:scale-[1.02]"
+          className="w-full flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-lg shadow-xl shadow-green-900/40 transition-all duration-300 hover:scale-[1.02]"
         >
           <MessageCircle className="w-6 h-6" />
           Send Order to WhatsApp
