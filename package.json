@@ -29,6 +29,7 @@
     "concurrently": "^8.2.2",
     "eslint": "^8.57.0",
     "eslint-plugin-react": "^7.37.5",
+    "playwright": "^1.47.0",
     "postcss": "^8.4.0",
     "tailwindcss-animate": "^1.0.7",
     "tsx": "^4.11.0",
