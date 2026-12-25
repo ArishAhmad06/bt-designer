@@ -34,7 +34,7 @@ export default function ListingImage({
   const src = photo?.url ?? fallbackSrc;
 
   if (!src) {
-    return <div className="absolute inset-0 bg-zinc-900" />;
+    return <div className="absolute inset-0 bg-raised" />;
   }
 
   const image = (
@@ -67,7 +67,7 @@ export default function ListingImage({
         target="_blank"
         rel="noopener noreferrer"
         onClick={(e) => e.stopPropagation()}
-        className="absolute top-3 right-3 z-10 rounded-md bg-black/50 px-2 py-1 text-[10px] text-white/80 hover:text-gold"
+        className="absolute top-3 right-3 z-10 rounded-md bg-background/50 px-2 py-1 text-[10px] text-color/80 hover:text-accent transition-colors"
       >
         Photo: {photo.photographer} / Unsplash
       </a>
