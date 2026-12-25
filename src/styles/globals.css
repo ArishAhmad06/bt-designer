@@ -2,75 +2,122 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Gold color theme variables */
+/* Premium luxury-tailoring theme system */
 :root {
-  --gold: 210 85% 60%;
-  --gold-light: 210 85% 80%;
-  --gold-dark: 210 85% 40%;
-  --zinc-950: 0 0% 10%;
-  --zinc-900: 0 0% 8%;
-  --zinc-800: 0 0% 12%;
+  /* Semantic color tokens */
+  --color-background: #FAF7F0;
+  --color-surface: #FFFFFF;
+  --color-raised: #F3EEE3;
+  --color-text: #1A1610;
+  --color-muted: #5C5447;
+  --color-border: rgba(26, 22, 16, 0.12);
+  --color-accent: #8A6A12;
+
+  /* Legacy gold aliases for compatibility */
+  --gold-primary: #8A6A12;
+  --gold-hover: #A37F1F;
+  --gold-muted: #6B520E;
 }
 
 .dark {
-  --gold: 210 85% 60%;
-  --zinc-950: 0 0% 10%;
-  --zinc-900: 0 0% 8%;
-  --zinc-800: 0 0% 12%;
+  /* Semantic color tokens */
+  --color-background: #0B0B0B;
+  --color-surface: #121212;
+  --color-raised: #181818;
+  --color-text: #F5F0E6;
+  --color-muted: rgba(245, 240, 230, 0.65);
+  --color-border: rgba(245, 240, 230, 0.10);
+  --color-accent: #C9A227;
+
+  /* Legacy gold aliases */
+  --gold-primary: #C9A227;
+  --gold-hover: #E3C566;
+  --gold-muted: #8A6D16;
 }
 
-/* Gold themed utilities */
-.text-gold {
-  color: hsl(var(--gold));
-}
+/* Semantic color utilities */
+.bg-background { background-color: var(--color-background); }
+.bg-surface { background-color: var(--color-surface); }
+.bg-raised { background-color: var(--color-raised); }
 
-.bg-gold {
-  background-color: hsl(var(--gold));
-}
+.text-color { color: var(--color-text); }
+.text-muted { color: var(--color-muted); }
+.text-accent { color: var(--color-accent); }
 
-.border-gold {
-  border-color: hsl(var(--gold));
-}
+.border-color { border-color: var(--color-border); }
 
-.text-gold-light {
-  color: hsl(var(--gold-light));
-}
+/* Gold color utilities (accent in light mode) */
+.text-gold { color: var(--gold-primary); }
+.bg-gold { background-color: var(--gold-primary); }
+.border-gold { border-color: var(--gold-primary); }
 
-.bg-gold-light {
-  background-color: hsl(var(--gold-light));
-}
+.text-gold-hover { color: var(--gold-hover); }
+.bg-gold-hover { background-color: var(--gold-hover); }
+.border-gold-hover { border-color: var(--gold-hover); }
 
-/* Gold gradient utilities */
-.text-gold-gradient {
-  background: linear-gradient(135deg, hsl(210, 85%, 60%), hsl(210, 85%, 80%));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+.text-gold-muted { color: var(--gold-muted); }
+.bg-gold-muted { background-color: var(--gold-muted); }
 
-.bg-gold-gradient {
-  background: linear-gradient(135deg, hsl(210, 85%, 60%), hsl(210, 85%, 80%));
-}
+/* Gold border opacity utilities */
+.border-gold-10 { border-color: rgba(201, 162, 39, 0.10); }
+.border-gold-20 { border-color: rgba(201, 162, 39, 0.20); }
+.border-gold-30 { border-color: rgba(201, 162, 39, 0.30); }
+.border-gold-50 { border-color: rgba(201, 162, 39, 0.50); }
+
+.bg-gold-10 { background-color: rgba(201, 162, 39, 0.10); }
+.bg-gold-20 { background-color: rgba(201, 162, 39, 0.20); }
+.bg-gold-30 { background-color: rgba(201, 162, 39, 0.30); }
+
+/* Text opacity utilities */
+.text-gold-50 { color: rgba(201, 162, 39, 0.50); }
 
 /* Focus visible styles for accessibility */
 *:focus-visible {
-  outline: 2px solid hsl(var(--gold));
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
 /* Selection color */
 ::selection {
-  background-color: hsl(210, 85%, 60%);
+  background-color: var(--color-accent);
   color: white;
 }
 
-/* Tailwind animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+/* Smooth scroll for inertia */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hero Marquee animations */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.marquee-row-left {
+  animation: marquee-left linear infinite 60s;
+  white-space: nowrap;
+}
+
+.marquee-row-right {
+  animation: marquee-right linear infinite 75s;
+  white-space: nowrap;
+}
+
+.animation-pause-on-hover:hover .marquee-row-left,
+.animation-pause-on-hover:hover .marquee-row-right {
+  animation-play-state: paused;
+}
+
+/* Reduced motion: disable marquee animation */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-row-left,
+  .marquee-row-right {
+    animation: none;
   }
 }
